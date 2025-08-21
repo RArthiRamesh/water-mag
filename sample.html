@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starter Page</title>
+  <meta name="description" content="A simple, modern HTML starter." />
+  <style>
+    :root {
+      --bg: #0f172a;        /* slate-900 */
+      --card: #111827;      /* gray-900 */
+      --text: #e5e7eb;      /* gray-200 */
+      --muted: #9ca3af;     /* gray-400 */
+      --accent: #3b82f6;    /* blue-500 */
+      --accent-2: #22c55e;  /* green-500 */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg), #030712);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+    }
+    .container {
+      width: min(900px, 100%);
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    header h1 { margin: 0; font-size: clamp(1.25rem, 2vw + 1rem, 2rem); }
+    nav { display: flex; gap: .75rem; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      padding: .5rem .75rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      transition: transform .15s ease, background .15s ease;
+    }
+    nav a:hover { background: rgba(255,255,255,0.06); transform: translateY(-1px); }
+
+    .hero {
+      margin: 1.5rem 0 1.25rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .hero h2 { margin: 0; font-size: clamp(1.1rem, 1.2rem + 1vw, 1.75rem); }
+    .hero p { margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 1rem;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.25); }
+    .card h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--accent);
+      border: none; color: white; font-weight: 600;
+      padding: .7rem 1rem; border-radius: 12px; cursor: pointer;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn.secondary { background: var(--accent-2); }
+    .btn:active { transform: translateY(1px); }
+    .stack { display: flex; gap: .75rem; flex-wrap: wrap; }
+
+    footer { margin-top: .5rem; font-size: .9rem; color: var(--muted); }
+    .spacer { flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🚀 Starter Page</h1>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h2>Build fast. Look good. Stay simple.</h2>
+      <p>This is a minimal, responsive HTML template with modern CSS and a sprinkle of JavaScript. Customize the cards, buttons, and sections to fit your project.</p>
+      <div class="stack">
+        <button class="btn" id="helloBtn">Say Hello</button>
+        <button class="btn secondary" id="themeBtn">Toggle Theme</button>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <article class="card">
+        <h3>Responsive Grid</h3>
+        <p>Auto-fit cards adjust to screen width without extra media queries.</p>
+      </article>
+      <article class="card">
+        <h3>Glass Effect</h3>
+        <p>Subtle blur and soft borders for a clean, modern aesthetic.</p>
+      </article>
+      <article class="card">
+        <h3>Accessible Defaults</h3>
+        <p>Semantic HTML, proper contrast, and large hit areas by default.</p>
+      </article>
+      <article class="card">
+        <h3>Tiny JS</h3>
+        <p>Only a few lines for interactivity—easy to extend or remove.</p>
+      </article>
+    </section>
+
+    <footer>
+      <span>© <span id="year"></span> Your Name</span>
+      <span class="spacer"></span>
+      <span>Made with ♥</span>
+    </footer>
+  </div>
+
+  <script>
+    // dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // a friendly alert
+    document.getElementById('helloBtn').addEventListener('click', () => {
+      alert('Hello! You can customize this button action.');
+    });
+
+    // simple theme toggle (dark ↔ darker)
+    const root = document.documentElement;
+    let darkAlt = false;
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      darkAlt = !darkAlt;
+      root.style.setProperty('--bg', darkAlt ? '#111827' : '#0f172a');
+      root.style.setProperty('--card', darkAlt ? '#0b1220' : '#111827');
+      root.style.setProperty('--accent', darkAlt ? '#a855f7' : '#3b82f6');
+    });
+  </script>
+</body>
+</html>
